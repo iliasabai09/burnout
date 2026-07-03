@@ -1033,7 +1033,9 @@ const Dashboard = () => {
 
       <section className="dash-advice-panel" aria-label={t('dash.recsTitle')}>
         <header className="dash-advice__head">
-          <div className="dash-advice__badge">💙 {hasSpaceOnboarding ? 'Ваше пространство подобрано' : t('dash.advice.dayLabel')}</div>
+          {!hasSpaceOnboarding ? (
+            <div className="dash-advice__badge">{t('dash.advice.dayLabel')}</div>
+          ) : null}
           <h2 className="dash-advice__title">
             {hasSpaceOnboarding ? (
               <>
@@ -1047,10 +1049,7 @@ const Dashboard = () => {
           {!hasSpaceOnboarding ? (
             <p className="dash-advice__lead">Пройдите короткий подбор, чтобы мы показывали более бережный и подходящий контент.</p>
           ) : (
-            <>
-              <p className="dash-advice__lead">Рекомендации собираются из карточек, добавленных администратором, с учётом вашего состояния и предпочтений.</p>
-              <p className="dash-advice__lead dash-advice__lead--second">Вы можете пройти подбор заново в любой момент.</p>
-            </>
+            <p className="dash-advice__lead dash-advice__lead--second">Вы можете пройти подбор заново в любой момент.</p>
           )}
           <div className="dash-advice__cta">
             <button
