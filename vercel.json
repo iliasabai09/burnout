@@ -30,7 +30,7 @@
   "crons": [
     {
       "path": "/api/health",
-      "schedule": "*/14 * * * *"
+      "schedule": "0 0 * * *"
     }
   ]
 }
